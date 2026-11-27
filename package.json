@@ -11,9 +11,11 @@
     "package:master": "node scripts/package-master.mjs",
     "package:perfect": "node scripts/package-perfect.mjs",
     "package:sync": "node scripts/package-sync-final.mjs",
-    "validate:master": "node scripts/validate-master.mjs"
+    "validate:master": "node scripts/validate-master.mjs",
+    "build:cf": "opennextjs-cloudflare build"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.5",
     "@react-three/drei": "^10.7.8",
     "@react-three/fiber": "^9.7.0",
     "@supabase/ssr": "^0.12.7",
