@@ -27,29 +27,29 @@ export const THEME_CONFIGS: Record<string, ThemeConfig> = {
     label: "Solar Amber",
     subLabel: "Warm Gold & Dark Caramel",
     icon: <Sun size={15} />,
-    bgGradient: "radial-gradient(circle at 50% 15%, #2a1505 0%, #170902 60%, #0a0300 100%)",
+    bgGradient: "radial-gradient(circle at 50% 12%, #2d1804 0%, #180c02 55%, #0a0400 100%)",
     textColor: "#fffbeb",
-    accentColor: "#fbbf24",
+    accentColor: "#fcd34d",
     primaryColor: "#f59e0b",
     primaryHover: "#d97706",
-    primaryGlow: "rgba(245, 158, 11, 0.5)",
+    primaryGlow: "rgba(245, 158, 11, 0.45)",
     fontFamily: "'Outfit', -apple-system, sans-serif",
-    cardBg: "rgba(42, 21, 5, 0.82)",
+    cardBg: "rgba(38, 18, 4, 0.85)",
     ambientIntensity: 0.75,
   },
   neural: {
     name: "neural",
     label: "Tokyo Night",
-    subLabel: "Electric Cyan & Navy Dark",
+    subLabel: "Electric Cyan & Deep Navy",
     icon: <Cpu size={15} />,
-    bgGradient: "radial-gradient(circle at 50% 15%, #081b29 0%, #040d18 60%, #02070d 100%)",
-    textColor: "#f0fdf4",
+    bgGradient: "radial-gradient(circle at 50% 12%, #0b2238 0%, #061524 55%, #02070e 100%)",
+    textColor: "#f0f9ff",
     accentColor: "#38bdf8",
-    primaryColor: "#0284c7",
-    primaryHover: "#0369a1",
-    primaryGlow: "rgba(2, 132, 199, 0.5)",
+    primaryColor: "#0ea5e9",
+    primaryHover: "#0284c7",
+    primaryGlow: "rgba(14, 165, 233, 0.45)",
     fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
-    cardBg: "rgba(8, 27, 41, 0.82)",
+    cardBg: "rgba(11, 30, 48, 0.85)",
     ambientIntensity: 0.70,
   },
   attractor: {
@@ -57,14 +57,14 @@ export const THEME_CONFIGS: Record<string, ThemeConfig> = {
     label: "Sakura Crimson",
     subLabel: "Cherry Blossom & Ruby Glow",
     icon: <Sunset size={15} />,
-    bgGradient: "radial-gradient(circle at 50% 20%, #2b0f2a 0%, #1a081f 60%, #0b020d 100%)",
+    bgGradient: "radial-gradient(circle at 50% 12%, #330d25 0%, #1c0615 55%, #0a0108 100%)",
     textColor: "#fff1f2",
-    accentColor: "#f97316",
-    primaryColor: "#e11d48",
-    primaryHover: "#be123c",
-    primaryGlow: "rgba(225, 29, 72, 0.5)",
+    accentColor: "#fb7185",
+    primaryColor: "#f43f5e",
+    primaryHover: "#e11d48",
+    primaryGlow: "rgba(244, 63, 94, 0.45)",
     fontFamily: "'Syne', -apple-system, sans-serif",
-    cardBg: "rgba(43, 15, 42, 0.82)",
+    cardBg: "rgba(40, 12, 30, 0.85)",
     ambientIntensity: 0.65,
   },
   blackhole: {
@@ -72,14 +72,14 @@ export const THEME_CONFIGS: Record<string, ThemeConfig> = {
     label: "Midnight Violet",
     subLabel: "Deep OLED Violet & Obsidian",
     icon: <Orbit size={15} />,
-    bgGradient: "radial-gradient(circle at 50% 15%, #130a24 0%, #07040f 60%, #020105 100%)",
-    textColor: "#e2e8f0",
-    accentColor: "#c084fc",
-    primaryColor: "#9333ea",
-    primaryHover: "#7e22ce",
-    primaryGlow: "rgba(147, 51, 234, 0.5)",
+    bgGradient: "radial-gradient(circle at 50% 12%, #180d32 0%, #0d061c 55%, #05020a 100%)",
+    textColor: "#f8fafc",
+    accentColor: "#d8b4fe",
+    primaryColor: "#a855f7",
+    primaryHover: "#9333ea",
+    primaryGlow: "rgba(168, 85, 247, 0.45)",
     fontFamily: "'Inter', -apple-system, sans-serif",
-    cardBg: "rgba(19, 10, 36, 0.82)",
+    cardBg: "rgba(18, 10, 34, 0.85)",
     ambientIntensity: 0.55,
   },
   neuro: {
@@ -87,29 +87,29 @@ export const THEME_CONFIGS: Record<string, ThemeConfig> = {
     label: "Emerald Aurora",
     subLabel: "Mint Jade & Deep Forest Dark",
     icon: <Activity size={15} />,
-    bgGradient: "radial-gradient(circle at 50% 20%, #06231b 0%, #031410 60%, #010806 100%)",
-    textColor: "#ecfdf5",
-    accentColor: "#34d399",
-    primaryColor: "#059669",
-    primaryHover: "#047857",
-    primaryGlow: "rgba(5, 150, 105, 0.5)",
+    bgGradient: "radial-gradient(circle at 50% 12%, #07291e 0%, #041711 55%, #010a07 100%)",
+    textColor: "#f0fdf4",
+    accentColor: "#4ade80",
+    primaryColor: "#10b981",
+    primaryHover: "#059669",
+    primaryGlow: "rgba(16, 185, 129, 0.45)",
     fontFamily: "'Space Grotesk', -apple-system, sans-serif",
-    cardBg: "rgba(6, 35, 27, 0.82)",
+    cardBg: "rgba(6, 36, 26, 0.85)",
     ambientIntensity: 0.50,
   },
   quantum: {
     name: "quantum",
     label: "Cyberpunk Neon",
-    subLabel: "High-Contrast Scarlet & Aqua",
+    subLabel: "High-Contrast Magenta & Aqua",
     icon: <CloudRain size={15} />,
-    bgGradient: "radial-gradient(circle at 50% 20%, #29080c 0%, #170407 60%, #0a0103 100%)",
-    textColor: "#fef2f2",
-    accentColor: "#06b6d4",
-    primaryColor: "#dc2626",
-    primaryHover: "#b91c1c",
-    primaryGlow: "rgba(220, 38, 38, 0.5)",
+    bgGradient: "radial-gradient(circle at 50% 12%, #260a1e 0%, #120417 55%, #08000d 100%)",
+    textColor: "#ffffff",
+    accentColor: "#22d3ee",
+    primaryColor: "#ec4899",
+    primaryHover: "#db2777",
+    primaryGlow: "rgba(236, 72, 153, 0.45)",
     fontFamily: "'JetBrains Mono', monospace, sans-serif",
-    cardBg: "rgba(41, 8, 12, 0.82)",
+    cardBg: "rgba(32, 10, 28, 0.85)",
     ambientIntensity: 0.60,
   },
 };
@@ -128,6 +128,8 @@ interface ThemeContextType {
   setBrightness: (b: number) => void;
   autoCycle: boolean;
   setAutoCycle: (a: boolean) => void;
+  dataSaver: boolean;
+  setDataSaver: (d: boolean) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType>({
@@ -137,6 +139,8 @@ const ThemeContext = createContext<ThemeContextType>({
   setBrightness: () => {},
   autoCycle: false,
   setAutoCycle: () => {},
+  dataSaver: false,
+  setDataSaver: () => {},
 });
 
 export const useThemeSimulator = () => useContext(ThemeContext);
@@ -145,6 +149,7 @@ export default function ThemeSimulatorProvider({ children }: { children: React.R
   const [weather, setWeatherState] = useState<string>("blackhole");
   const [brightness, setBrightnessState] = useState<number>(1.0);
   const [autoCycle, setAutoCycle] = useState<boolean>(false);
+  const [dataSaver, setDataSaverState] = useState<boolean>(false);
 
   // Apply CSS variables & dispatch theme morph event to 3D background
   const applyTheme = (w: string, b: number) => {
@@ -203,15 +208,35 @@ export default function ThemeSimulatorProvider({ children }: { children: React.R
     applyTheme(weather, b);
   };
 
+  const setDataSaver = (enabled: boolean) => {
+    setDataSaverState(enabled);
+    localStorage.setItem("eco_mode", String(enabled));
+    if (typeof document !== "undefined") {
+      if (enabled) {
+        document.documentElement.classList.add("data-saver-mode");
+      } else {
+        document.documentElement.classList.remove("data-saver-mode");
+      }
+    }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("nextgen-data-saver", { detail: { enabled } }));
+    }
+  };
+
   useEffect(() => {
     const savedWeather = localStorage.getItem("theme_state") || "blackhole";
     const savedBrightness = localStorage.getItem("theme_brightness");
+    const savedEco = localStorage.getItem("eco_mode") === "true";
 
     const w = THEME_CONFIGS[savedWeather] ? savedWeather : "blackhole";
     const b = savedBrightness ? parseFloat(savedBrightness) : 1.0;
 
     setWeatherState(w);
     setBrightnessState(b);
+    setDataSaverState(savedEco);
+    if (savedEco && typeof document !== "undefined") {
+      document.documentElement.classList.add("data-saver-mode");
+    }
     applyTheme(w, b);
   }, []);
 
@@ -242,6 +267,8 @@ export default function ThemeSimulatorProvider({ children }: { children: React.R
         setBrightness,
         autoCycle,
         setAutoCycle,
+        dataSaver,
+        setDataSaver,
       }}
     >
       {children}

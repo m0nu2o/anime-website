@@ -101,8 +101,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signInWithEmail = async (email: string, password: string) => {
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const cleanEmail = email.trim().toLowerCase();
+      const cleanPassword = password;
+      const { error } = await supabase.auth.signInWithPassword({ email: cleanEmail, password: cleanPassword });
       if (error) {
+        if (error.message.toLowerCase().includes("invalid login credentials")) {
+          return { error: "Invalid email or password. Please verify your credentials and try again." };
+        }
         return { error: error.message };
       }
       closeAuthModal();
@@ -115,9 +120,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signUpWithEmail = async (email: string, password: string, username: string) => {
     try {
-      const cleanUsername = username.trim() || email.split("@")[0];
+      const cleanEmail = email.trim().toLowerCase();
+      const cleanUsername = username.trim() || cleanEmail.split("@")[0];
       const { data, error } = await supabase.auth.signUp({
-        email,
+        email: cleanEmail,
         password,
         options: {
           data: { username: cleanUsername, display_name: cleanUsername },
@@ -125,6 +131,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         },
       });
       if (error) {
+        if (error.message.toLowerCase().includes("already registered")) {
+          return { error: "An account with this email already exists. Please sign in instead." };
+        }
         return { error: error.message };
       }
       if (data.user) {
@@ -134,8 +143,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           display_name: cleanUsername,
         });
       }
+      // Attempt immediate sign-in to guarantee active session
       if (!data.session) {
-        const loginRes = await supabase.auth.signInWithPassword({ email, password });
+        const loginRes = await supabase.auth.signInWithPassword({ email: cleanEmail, password });
         if (loginRes.data?.session) {
           setSession(loginRes.data.session);
           setUser(loginRes.data.user);
@@ -154,8 +164,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const resetPassword = async (email: string) => {
     try {
+      const cleanEmail = email.trim().toLowerCase();
       const redirectTo = typeof window !== "undefined" ? `${window.location.origin}/reset-password` : undefined;
-      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+      const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, { redirectTo });
       if (error) return { error: error.message };
       return {};
     } catch (err: unknown) {

@@ -1,9 +1,11 @@
 .footer {
   width: 100%;
-  background: #09090b;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  margin-top: 80px;
-  padding: 60px 0 32px;
+  background: rgba(8, 8, 12, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  margin-top: 60px;
+  padding: 32px 0 20px;
   color: var(--text-muted);
   position: relative;
   z-index: 10;
@@ -13,133 +15,90 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 48px;
-}
-
-.topSection {
-  display: grid;
-  grid-template-columns: 1.5fr 3fr;
-  gap: 48px;
-}
-
-.brandCol {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--text-main);
-  text-decoration: none;
-  letter-spacing: -0.02em;
-}
-
-.accent {
-  color: var(--primary);
-}
-
-.tagline {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-  max-width: 320px;
-}
-
-.attribution {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.4);
-  padding-top: 8px;
-}
-
-.linksGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
 
-.linkGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.groupTitle {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-main);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.linkList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.linkList a {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 0.88rem;
-  transition: color var(--transition-fast);
-}
-
-.linkList a:hover {
-  color: var(--primary);
-}
-
-.staticLink {
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.bottomSection {
+.mainRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 0.82rem;
+  gap: 28px;
   flex-wrap: wrap;
-  gap: 16px;
 }
 
-.copyright {
+.brandSide {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 320px;
+}
+
+.logo {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.tagline {
+  font-size: 0.78rem;
+  line-height: 1.45;
   color: rgba(255, 255, 255, 0.45);
 }
 
-.metaRow {
+.linksRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navLink:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.socialSide {
+  display: flex;
+  align-items: center;
 }
 
 .instagramBadge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #cbd5e1;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e2e8f0;
   text-decoration: none;
-  padding: 4px 11px;
+  padding: 6px 13px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(225, 48, 108, 0.08);
+  border: 1px solid rgba(225, 48, 108, 0.25);
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   letter-spacing: 0.01em;
 }
 
 .instagramBadge:hover {
   color: #ffffff;
-  background: rgba(225, 48, 108, 0.12);
-  border-color: rgba(225, 48, 108, 0.45);
-  box-shadow: 0 0 14px rgba(225, 48, 108, 0.25);
+  background: rgba(225, 48, 108, 0.18);
+  border-color: rgba(225, 48, 108, 0.55);
+  box-shadow: 0 0 14px rgba(225, 48, 108, 0.3);
   transform: translateY(-1px);
 }
 
@@ -153,49 +112,53 @@
   transform: scale(1.15);
 }
 
-.metaDivider {
-  color: rgba(255, 255, 255, 0.2);
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
   font-size: 0.75rem;
-  user-select: none;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.copyright {
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .madeWith {
   display: flex;
   align-items: center;
-  gap: 6px;
-  color: rgba(255, 255, 255, 0.45);
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .heartIcon {
-  color: var(--primary);
-  fill: var(--primary);
+  color: var(--primary, #f43f5e);
+  fill: var(--primary, #f43f5e);
 }
 
-@media (max-width: 1024px) {
-  .topSection {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .linksGrid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
-  }
-}
-
-@media (max-width: 640px) {
-  .linksGrid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .bottomSection {
+@media (max-width: 860px) {
+  .mainRow {
     flex-direction: column;
-    text-align: center;
-    gap: 16px;
+    align-items: flex-start;
+    gap: 20px;
   }
 
-  .metaRow {
-    justify-content: center;
+  .brandSide {
+    max-width: 100%;
+  }
+
+  .linksRow {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .bottomBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 }

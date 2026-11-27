@@ -21,6 +21,7 @@ import {
   Clock,
   Heart,
   Zap,
+  Leaf,
   ChevronRight,
 } from "lucide-react";
 import styles from "./Navbar.module.css";
@@ -48,7 +49,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [indicator, setIndicator] = useState({ left: 0, width: 0, opacity: 0 });
   const { user, profile, openAuthModal, signOut } = useAuth();
-  const { weather, setWeather } = useThemeSimulator();
+  const { weather, setWeather, dataSaver, setDataSaver } = useThemeSimulator();
   const profileRef = useRef<HTMLDivElement>(null);
   const themeRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -168,6 +169,18 @@ export default function Navbar() {
             {/* Random anime */}
             <button className={styles.actionBtn} onClick={handleSurpriseMe} title="Surprise Me — Random Anime" aria-label="Random anime">
               <Dices size={16} />
+            </button>
+
+            {/* Data Saver / Eco Mode Toggle */}
+            <button
+              className={`${styles.actionBtn} ${dataSaver ? styles.ecoActive : ""}`}
+              onClick={() => setDataSaver(!dataSaver)}
+              title={dataSaver ? "Data Saver: ON (3D Simulators & Particles Disabled)" : "Data Saver: OFF (Click to disable heavy 3D particles & save battery)"}
+              aria-label="Toggle Data Saver Mode"
+              aria-pressed={dataSaver}
+            >
+              <Leaf size={14} />
+              {dataSaver && <span className={styles.ecoBadge}>ECO</span>}
             </button>
 
             {/* Theme picker */}
@@ -376,6 +389,24 @@ export default function Navbar() {
         </nav>
 
         <div className={styles.drawerDivider} />
+
+        {/* Eco / Data Saver Mode */}
+        <div style={{ marginBottom: "16px" }}>
+          <p className={styles.drawerSectionLabel}>Performance</p>
+          <button
+            className={`${styles.drawerThemeChip} ${dataSaver ? styles.drawerThemeChipActive : ""}`}
+            onClick={() => setDataSaver(!dataSaver)}
+            style={{ width: "100%", justifyContent: "space-between", padding: "10px 14px", display: "flex", alignItems: "center" }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <Leaf size={16} color={dataSaver ? "#10b981" : "currentColor"} />
+              <span>Data Saver (Eco Mode)</span>
+            </div>
+            <span style={{ fontSize: "0.75rem", fontWeight: 700, color: dataSaver ? "#10b981" : "rgba(255,255,255,0.4)" }}>
+              {dataSaver ? "ACTIVE (No 3D)" : "OFF"}
+            </span>
+          </button>
+        </div>
 
         {/* Theme grid */}
         <div>

@@ -579,14 +579,23 @@ export default function VideoPlayer({
       if (!sourceUrl) return;
 
       if (sourceUrl.includes(".m3u8") && Hls.isSupported()) {
+        video.preload = "auto";
         const hls = new Hls({
           enableWorker: true,
           lowLatencyMode: false,
+          startFragPrefetch: true,
           maxBufferLength: 30,
-          maxMaxBufferLength: 120,
-          backBufferLength: 60,
-          maxBufferSize: 60 * 1000 * 1000,
+          maxMaxBufferLength: 60,
+          backBufferLength: 30,
+          maxBufferSize: 30 * 1000 * 1000,
           maxBufferHole: 0.5,
+          progressive: true,
+          manifestLoadingTimeOut: 8000,
+          manifestLoadingMaxRetry: 4,
+          levelLoadingTimeOut: 8000,
+          levelLoadingMaxRetry: 4,
+          fragLoadingTimeOut: 12000,
+          fragLoadingMaxRetry: 4,
         });
 
         hls.loadSource(sourceUrl);

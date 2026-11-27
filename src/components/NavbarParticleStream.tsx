@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { THEME_CONFIGS } from "./ThemeSimulatorProvider";
+import { THEME_CONFIGS, useThemeSimulator } from "./ThemeSimulatorProvider";
 
 interface NavbarParticleStreamProps {
   theme?: string;
@@ -21,10 +21,12 @@ interface Particle {
 }
 
 export default function NavbarParticleStream({ theme = "blackhole" }: NavbarParticleStreamProps) {
+  const { dataSaver } = useThemeSimulator();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouseRef = useRef<{ x: number; y: number; active: boolean }>({ x: -1000, y: -1000, active: false });
 
   useEffect(() => {
+    if (dataSaver) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -145,7 +147,9 @@ export default function NavbarParticleStream({ theme = "blackhole" }: NavbarPart
         parent.removeEventListener("mouseleave", onMouseLeave);
       }
     };
-  }, [theme]);
+  }, [theme, dataSaver]);
+
+  if (dataSaver) return null;
 
   return (
     <canvas

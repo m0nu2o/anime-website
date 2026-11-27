@@ -233,6 +233,7 @@
 
 @media (max-width: 640px) {
   .itemsList {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 }

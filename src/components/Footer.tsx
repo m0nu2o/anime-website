@@ -1,84 +1,42 @@
 import React from "react";
 import Link from "next/link";
 import styles from "./Footer.module.css";
-import { Sparkles, Compass, Film, Shield, Heart } from "lucide-react";
+import { Compass, Layers, Calendar, Bookmark, Sparkles, Heart } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
 export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.container}`}>
-        <div className={styles.topSection}>
-          <div className={styles.brandCol}>
+        <div className={styles.mainRow}>
+          <div className={styles.brandSide}>
             <Link href="/" className={styles.logo} aria-label="NextGen Anime — Home">
-              <BrandLogo size="lg" />
+              <BrandLogo size="md" />
             </Link>
             <p className={styles.tagline}>
-              The ultimate anime discovery and immersive simulator platform. Powered by real-time community metadata and interactive visual simulations.
+              Curated anime streaming, intelligent discovery &amp; real-time metadata.
             </p>
-            <div className={styles.attribution}>
-              <span>Data provided by Kitsu, AniList &amp; MyAnimeList APIs</span>
-            </div>
           </div>
 
-          <div className={styles.linksGrid}>
-            <div className={styles.linkGroup}>
-              <h4 className={styles.groupTitle}>
-                <Compass size={16} /> Discover
-              </h4>
-              <ul className={styles.linkList}>
-                <li><Link href="/discover">All Anime</Link></li>
-                <li><Link href="/seasonal">Seasonal Anime</Link></li>
-                <li><Link href="/calendar">Release Calendar</Link></li>
-                <li><Link href="/random">Random Anime</Link></li>
-                <li><Link href="/compare">Compare Anime</Link></li>
-              </ul>
-            </div>
-
-            <div className={styles.linkGroup}>
-              <h4 className={styles.groupTitle}>
-                <Film size={16} /> Content
-              </h4>
-              <ul className={styles.linkList}>
-                <li><Link href="/characters">Characters</Link></li>
-                <li><Link href="/staff">Staff &amp; Creators</Link></li>
-                <li><Link href="/studios">Animation Studios</Link></li>
-                <li><Link href="/watchlist">My Watchlist</Link></li>
-                <li><Link href="/favorites">Favorites</Link></li>
-              </ul>
-            </div>
-
-            <div className={styles.linkGroup}>
-              <h4 className={styles.groupTitle}>
-                <Sparkles size={16} /> Simulators
-              </h4>
-              <ul className={styles.linkList}>
-                <li><Link href="/simulators">Simulator Hub</Link></li>
-                <li><Link href="/simulators/blackhole">Black Hole Simulator</Link></li>
-                <li><Link href="/dashboard">User Dashboard</Link></li>
-                <li><Link href="/settings">Preferences</Link></li>
-              </ul>
-            </div>
-
-            <div className={styles.linkGroup}>
-              <h4 className={styles.groupTitle}>
-                <Shield size={16} /> Platform
-              </h4>
-              <ul className={styles.linkList}>
-                <li><span className={styles.staticLink}>Privacy Policy</span></li>
-                <li><span className={styles.staticLink}>Terms of Service</span></li>
-                <li><span className={styles.staticLink}>API Status: Operational</span></li>
-                <li><span className={styles.staticLink}>Version 2.0 (Turbopack)</span></li>
-              </ul>
-            </div>
+          <div className={styles.linksRow}>
+            <Link href="/discover" className={styles.navLink}>
+              <Compass size={14} /> <span>Discover</span>
+            </Link>
+            <Link href="/seasonal" className={styles.navLink}>
+              <Layers size={14} /> <span>Seasonal</span>
+            </Link>
+            <Link href="/calendar" className={styles.navLink}>
+              <Calendar size={14} /> <span>Calendar</span>
+            </Link>
+            <Link href="/watchlist" className={styles.navLink}>
+              <Bookmark size={14} /> <span>Watchlist</span>
+            </Link>
+            <Link href="/simulators" className={styles.navLink}>
+              <Sparkles size={14} /> <span>Simulators</span>
+            </Link>
           </div>
-        </div>
 
-        <div className={styles.bottomSection}>
-          <p className={styles.copyright}>
-            &copy; {new Date().getFullYear()} NextGenAnime Platform. All anime rights, artwork, and trademarks belong to their respective studios and creators.
-          </p>
-          <div className={styles.metaRow}>
+          <div className={styles.socialSide}>
             <a
               href="https://instagram.com/itxz_baka"
               target="_blank"
@@ -88,8 +46,8 @@ export default function Footer() {
               aria-label="Instagram @itxz_baka"
             >
               <svg
-                width="13"
-                height="13"
+                width="14"
+                height="14"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -105,10 +63,15 @@ export default function Footer() {
               </svg>
               <span>@itxz_baka</span>
             </a>
-            <span className={styles.metaDivider}>•</span>
-            <div className={styles.madeWith}>
-              <span>Crafted with</span> <Heart size={14} className={styles.heartIcon} /> <span>for anime fans worldwide</span>
-            </div>
+          </div>
+        </div>
+
+        <div className={styles.bottomBar}>
+          <p className={styles.copyright}>
+            &copy; {new Date().getFullYear()} NextGen Anime. All rights belong to respective studios &amp; creators.
+          </p>
+          <div className={styles.madeWith}>
+            <span>Crafted with</span> <Heart size={13} className={styles.heartIcon} /> <span>for anime lovers</span>
           </div>
         </div>
       </div>

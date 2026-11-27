@@ -260,6 +260,23 @@
   transform: translateY(-1px);
 }
 
+.ecoActive {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  color: #10b981 !important;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+  gap: 4px;
+  width: auto !important;
+  padding: 0 8px;
+}
+
+.ecoBadge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #34d399;
+}
+
 /* ═══════════════════════════════════════
    THEME SWITCHER
 ═══════════════════════════════════════ */

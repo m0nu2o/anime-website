@@ -6,6 +6,7 @@ import { Canvas, useFrame, extend } from '@react-three/fiber';
 import { Effects } from '@react-three/drei';
 import { EffectComposer, RenderPass, UnrealBloomPass } from 'three-stdlib';
 import * as THREE from 'three';
+import { useThemeSimulator } from './ThemeSimulatorProvider';
 
 extend({ EffectComposer, RenderPass, UnrealBloomPass });
 
@@ -353,6 +354,7 @@ const ParticleSwarm = ({ quality, speedMult = 0.5, theme }: ParticleSwarmProps) 
 
 export default function AnimeAmbientBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { dataSaver } = useThemeSimulator();
   const [quality, setQuality] = useState<"high" | "medium" | "low" | "minimal">("medium");
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -426,7 +428,7 @@ export default function AnimeAmbientBackground() {
     setIsMobileScreen(window.innerWidth < 640);
   }, []);
 
-  if (fxMode === "off" || reducedMotion || !isVisible || (isMobileScreen && isWatchPage)) {
+  if (dataSaver || fxMode === "off" || reducedMotion || !isVisible || (isMobileScreen && isWatchPage)) {
     return (
       <div 
         style={{ 
@@ -434,7 +436,7 @@ export default function AnimeAmbientBackground() {
           inset: 0, 
           zIndex: 0, 
           pointerEvents: 'none',
-          background: 'radial-gradient(circle at 50% 15%, #18091e 0%, #08080c 100%)' 
+          background: 'var(--bg-gradient, radial-gradient(circle at 50% 15%, #18091e 0%, #08080c 100%))' 
         }} 
       />
     );
