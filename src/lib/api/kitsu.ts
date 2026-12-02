@@ -343,8 +343,9 @@ export async function fetchKitsuEpisodes(
     const episodesData: KitsuEpisodeItem[] = [];
     let nextUrl: string | null = `${KITSU_API_URL}/anime/${encodeURIComponent(cleanId)}/episodes?page[limit]=20&sort=number`;
     let requestCount = 0;
+    const startedAt = Date.now();
 
-    while (nextUrl && requestCount < 15) {
+    while (nextUrl && requestCount < 10 && Date.now() - startedAt < 4500) {
       const res = await fetchWithTimeout(nextUrl);
       if (!res.ok) break;
       const data = await res.json();

@@ -18,6 +18,13 @@ import WatchEpisodeSelector from "@/components/WatchEpisodeSelector";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([
+    promise.catch(() => fallback),
+    new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms)),
+  ]);
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -49,15 +56,19 @@ export default async function WatchEpisodePage({
   }
 
   const [rawEpisodes, franchiseEntries, recommendations] = await Promise.all([
-    getAnimeEpisodes(anime.id, anime.title.english || anime.title.romaji, anime),
-    getFranchiseGraph(
-      anime.id,
-      anime.title.english || anime.title.romaji || "Anime",
-      anime.anilistId,
-      anime.year,
-      anime.format
+    withTimeout(getAnimeEpisodes(anime.id, anime.title.english || anime.title.romaji, anime), 4500, []),
+    withTimeout(
+      getFranchiseGraph(
+        anime.id,
+        anime.title.english || anime.title.romaji || "Anime",
+        anime.anilistId,
+        anime.year,
+        anime.format
+      ),
+      3500,
+      []
     ),
-    getAnimeRecommendations(anime.id, 6),
+    withTimeout(getAnimeRecommendations(anime.id, 6), 3000, []),
   ]);
 
   const episodes = normalizeEpisodeReleaseStatuses(anime, rawEpisodes);

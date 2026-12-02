@@ -1105,6 +1105,7 @@ export async function getAnimeCharacters(animeId: string): Promise<import("./typ
     try {
       const res = await fetch(`https://api.jikan.moe/v4/anime/${malId}/characters`, {
         headers: { "User-Agent": "NextGenAnime/1.0" },
+        signal: AbortSignal.timeout(4000),
       });
       if (res.ok) {
         const json = await res.json();
@@ -1187,6 +1188,7 @@ export async function getAnimeRecommendations(animeId: string, limit: number = 8
     try {
       const res = await fetch(`https://api.jikan.moe/v4/anime/${malId}/recommendations`, {
         headers: { "User-Agent": "NextGenAnime/1.0" },
+        signal: AbortSignal.timeout(4000),
       });
       if (res.ok) {
         const json = await res.json();

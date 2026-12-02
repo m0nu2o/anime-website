@@ -345,10 +345,11 @@ export async function fetchJikanEpisodes(malId: number): Promise<import("./types
 
     const episodes: import("./types").Episode[] = [];
     const now = Date.now();
+    const startedAt = now;
     let page = 1;
     let hasNextPage = true;
 
-    while (hasNextPage && page <= 30) {
+    while (hasNextPage && page <= 15 && Date.now() - startedAt < 4500) {
       const url = `${JIKAN_API_URL}/anime/${malId}/episodes?page=${page}`;
       const res = await fetchWithTimeout(url, {}, 4000);
       if (!res.ok) break;

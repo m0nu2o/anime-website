@@ -428,7 +428,7 @@ export default function AnimeAmbientBackground() {
     setIsMobileScreen(window.innerWidth < 640);
   }, []);
 
-  if (dataSaver || fxMode === "off" || reducedMotion || !isVisible || (isMobileScreen && isWatchPage)) {
+  if (dataSaver || fxMode === "off" || reducedMotion || !isVisible || isWatchPage) {
     return (
       <div 
         style={{ 

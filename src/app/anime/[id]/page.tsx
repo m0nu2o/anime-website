@@ -30,6 +30,15 @@ import {
 } from "lucide-react";
 import styles from "./page.module.css";
 
+export const revalidate = 1800;
+
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([
+    promise.catch(() => fallback),
+    new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms)),
+  ]);
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const resolved = await params;
   const anime = await getAnimeById(resolved.id);
@@ -48,19 +57,23 @@ export default async function AnimeDetailPage({ params }: { params: Promise<{ id
     notFound();
   }
 
-  // Parallel data fetching for comprehensive metadata & unified franchise relations
+  // Parallel data fetching with strict per-call timeouts so slow upstream providers never stall page render
   const [episodes, characters, staff, relations, streamingLinks, franchiseEntries] = await Promise.all([
-    getAnimeEpisodes(anime.id, anime.title.english || anime.title.romaji, anime),
-    getAnimeCharacters(anime.id),
-    getAnimeStaff(anime.id),
-    getAnimeRelations(anime.id),
-    getAnimeStreamingLinks(anime.id),
-    getFranchiseGraph(
-      anime.id,
-      anime.title.english || anime.title.romaji || "Anime",
-      anime.anilistId,
-      anime.year,
-      anime.format
+    withTimeout(getAnimeEpisodes(anime.id, anime.title.english || anime.title.romaji, anime), 4500, []),
+    withTimeout(getAnimeCharacters(anime.id), 3500, []),
+    withTimeout(getAnimeStaff(anime.id), 3500, []),
+    withTimeout(getAnimeRelations(anime.id), 3500, []),
+    withTimeout(getAnimeStreamingLinks(anime.id), 3000, []),
+    withTimeout(
+      getFranchiseGraph(
+        anime.id,
+        anime.title.english || anime.title.romaji || "Anime",
+        anime.anilistId,
+        anime.year,
+        anime.format
+      ),
+      4500,
+      []
     ),
   ]);
 
