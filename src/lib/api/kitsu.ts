@@ -639,20 +639,36 @@ export async function fetchKitsuAiringSchedule(limit: number = 20): Promise<impo
       const episode = Array.isArray(episodeData?.data) ? episodeData.data[0] : null;
       const attrs = items[index].attributes || {};
       const episodeAttrs = episode?.attributes;
-      const airdate = episodeAttrs?.airdate ? parseKitsuAirdate(episodeAttrs.airdate) : null;
+      let airdate = episodeAttrs?.airdate ? parseKitsuAirdate(episodeAttrs.airdate) : null;
+
+      // Fallback to series startDate weekday projected into the current week if episode airdate is missing
+      if (!airdate && attrs.startDate) {
+        const startParsed = parseKitsuAirdate(attrs.startDate);
+        if (startParsed && !Number.isNaN(startParsed.timestamp)) {
+          const startDateObj = new Date(startParsed.timestamp);
+          const targetDay = startDateObj.getUTCDay();
+          const nowObj = new Date(now);
+          let diff = targetDay - nowObj.getUTCDay();
+          if (diff < -1) diff += 7;
+          if (diff > 5) diff -= 7;
+          const projectedMs = Date.UTC(nowObj.getUTCFullYear(), nowObj.getUTCMonth(), nowObj.getUTCDate() + diff, 12, 0, 0);
+          airdate = { timestamp: projectedMs, hasExactTime: false };
+        }
+      }
+
       const airdateMs = airdate?.timestamp ?? Number.NaN;
 
-      if (!episode || !airdate || Number.isNaN(airdateMs) || airdateMs < oldestAiringAt) continue;
+      if (!airdate || Number.isNaN(airdateMs) || airdateMs < oldestAiringAt) continue;
 
       const broadcastInfo = getJstBroadcastInfo(airdateMs, airdate.hasExactTime);
 
       schedules.push({
-        id: String(episode.id),
+        id: episode ? String(episode.id) : `kitsu-series-${items[index].id}`,
         animeId: `kitsu-${items[index].id}`,
         animeTitle: attrs.canonicalTitle || (attrs.titles?.en || attrs.titles?.en_us || attrs.titles?.en_jp) || "Anime Release",
         animeImage: attrs.posterImage?.medium || attrs.posterImage?.original || attrs.posterImage?.large || "/placeholder-cover.svg",
         format: attrs.subtype?.toUpperCase(),
-        episodeNumber: typeof episodeAttrs.number === "number" && episodeAttrs.number > 0 ? episodeAttrs.number : (typeof episodeAttrs.relativeNumber === "number" && episodeAttrs.relativeNumber > 0 ? episodeAttrs.relativeNumber : null),
+        episodeNumber: typeof episodeAttrs?.number === "number" && episodeAttrs.number > 0 ? episodeAttrs.number : (typeof episodeAttrs?.relativeNumber === "number" && episodeAttrs.relativeNumber > 0 ? episodeAttrs.relativeNumber : null),
         airingAt: broadcastInfo.dayName,
         airingDate: broadcastInfo.dateString,
         timeString: broadcastInfo.timeString,

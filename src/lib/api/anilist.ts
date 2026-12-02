@@ -272,27 +272,45 @@ export async function fetchAniListAiringSchedule(limit: number = 100): Promise<i
     const pageSize = 50;
     const maxPages = Math.min(Math.ceil(limit / pageSize), 3);
 
-    for (let page = 1; page <= maxPages; page++) {
-      const response = await fetchWithTimeout(ANILIST_API_URL, {
-        method: "POST",
-        body: JSON.stringify({
-          query: AIRING_SCHEDULE_QUERY,
-          variables: { start, end, page, perPage: pageSize },
-        }),
-      });
+    const firstRes = await fetchWithTimeout(ANILIST_API_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        query: AIRING_SCHEDULE_QUERY,
+        variables: { start, end, page: 1, perPage: pageSize },
+      }),
+    }, 8000);
 
-      if (!response.ok) {
-        if (page === 1) throw new Error(`AniList Schedule Error: ${response.status}`);
-        break;
-      }
+    if (!firstRes.ok) {
+      throw new Error(`AniList Schedule Error: ${firstRes.status}`);
+    }
 
-      const data = await response.json();
-      const schedules = data?.data?.Page?.airingSchedules;
-      if (Array.isArray(schedules) && schedules.length > 0) {
-        allSchedules.push(...schedules);
-        if (!data?.data?.Page?.pageInfo?.hasNextPage) break;
-      } else {
-        break;
+    const firstData = await firstRes.json();
+    const firstSchedules = firstData?.data?.Page?.airingSchedules;
+    if (Array.isArray(firstSchedules) && firstSchedules.length > 0) {
+      allSchedules.push(...firstSchedules);
+    }
+
+    if (firstData?.data?.Page?.pageInfo?.hasNextPage && maxPages > 1) {
+      const remainingPages = Array.from({ length: maxPages - 1 }, (_, i) => i + 2);
+      const pageResponses = await Promise.allSettled(
+        remainingPages.map((page) =>
+          fetchWithTimeout(ANILIST_API_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              query: AIRING_SCHEDULE_QUERY,
+              variables: { start, end, page, perPage: pageSize },
+            }),
+          }, 8000).then((r) => (r.ok ? r.json() : null)),
+        ),
+      );
+
+      for (const res of pageResponses) {
+        if (res.status === "fulfilled" && res.value) {
+          const schedules = res.value?.data?.Page?.airingSchedules;
+          if (Array.isArray(schedules) && schedules.length > 0) {
+            allSchedules.push(...schedules);
+          }
+        }
       }
     }
 

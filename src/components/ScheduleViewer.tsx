@@ -32,7 +32,7 @@ interface LocalScheduleAnime extends ScheduleAnime {
 }
 
 const DAYS_OF_WEEK = ["All Days", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const SCHEDULE_CACHE_KEY = "cachedSchedule_v7";
+const SCHEDULE_CACHE_KEY = "cachedSchedule_v8";
 
 function getDateKey(timestamp: number, timeZone?: string) {
   const options: Intl.DateTimeFormatOptions = {
@@ -145,12 +145,18 @@ export default function ScheduleViewer() {
         setScheduleData(json.schedule);
         const ts = Date.now();
         setLastUpdated(new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
-        try {
-          localStorage.setItem(SCHEDULE_CACHE_KEY, JSON.stringify({
-            data: json.schedule,
-            timestamp: ts,
-          }));
-        } catch {}
+        const totalEntries = Object.values(json.schedule as Record<string, unknown[]>).reduce(
+          (sum, list) => sum + (Array.isArray(list) ? list.length : 0),
+          0,
+        );
+        if (totalEntries >= 3) {
+          try {
+            localStorage.setItem(SCHEDULE_CACHE_KEY, JSON.stringify({
+              data: json.schedule,
+              timestamp: ts,
+            }));
+          } catch {}
+        }
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : "Unable to load the broadcast schedule";

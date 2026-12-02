@@ -70,13 +70,18 @@ export async function GET() {
       schedule[date].sort((a, b) => (a.airingAtTimestamp || 0) - (b.airingAtTimestamp || 0));
     }
 
+    const dateCount = Object.keys(schedule).length;
     return NextResponse.json({
       success: true,
       provider: "Jikan, AniList & Kitsu Live Broadcast Feeds",
       schedule,
       updatedAt: new Date().toISOString(),
     }, {
-      headers: { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=3600" },
+      headers: {
+        "Cache-Control": dateCount > 1
+          ? "public, s-maxage=1800, stale-while-revalidate=3600"
+          : "no-store",
+      },
     });
   } catch (err: unknown) {
     console.error("Schedule API Error:", err);

@@ -212,10 +212,47 @@ export async function fetchJikanAnimeById(malId: number): Promise<Anime | null> 
   }
 }
 
+function computeWeeklyJstTimestamp(dayStr?: string, timeStr?: string): number | null {
+  if (!dayStr) return null;
+  const dayNames = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+  const normalized = dayStr.toLowerCase().replace(/s$/, "").trim();
+  const targetDayIdx = dayNames.indexOf(normalized);
+  if (targetDayIdx === -1) return null;
+
+  let hour = 0;
+  let minute = 0;
+  if (timeStr) {
+    const match = timeStr.match(/(\d{1,2}):(\d{2})/);
+    if (match) {
+      hour = Math.min(23, parseInt(match[1], 10));
+      minute = Math.min(59, parseInt(match[2], 10));
+    }
+  }
+
+  // Current time shifted to JST (+09:00)
+  const nowUtcMs = Date.now();
+  const jstOffsetMs = 9 * 60 * 60 * 1000;
+  const nowJst = new Date(nowUtcMs + jstOffsetMs);
+  const currentDayIdx = nowJst.getUTCDay();
+  let diffDays = targetDayIdx - currentDayIdx;
+  if (diffDays < -1) diffDays += 7;
+  if (diffDays > 5) diffDays -= 7;
+
+  const targetJstMs = Date.UTC(
+    nowJst.getUTCFullYear(),
+    nowJst.getUTCMonth(),
+    nowJst.getUTCDate() + diffDays,
+    hour,
+    minute,
+    0,
+  );
+  return Math.floor((targetJstMs - jstOffsetMs) / 1000);
+}
+
 export async function fetchJikanSchedules(day?: string): Promise<import("./types").AiringSchedule[]> {
   try {
     const url = `${JIKAN_API_URL}/schedules?limit=25`;
-    const response = await fetchWithTimeout(url, {}, 5000);
+    const response = await fetchWithTimeout(url, {}, 8000);
     if (!response.ok) throw new Error(`Jikan Schedules Error: ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data?.data)) return [];
@@ -229,33 +266,50 @@ export async function fetchJikanSchedules(day?: string): Promise<import("./types
 
     return data.data
       .filter((item: JikanMedia) => {
-        if (!item.airing || !item.next_airing_episode?.aired_at) return false;
-        const airedAt = Date.parse(item.next_airing_episode.aired_at);
-        if (Number.isNaN(airedAt) || airedAt < oldestAiringAt) return false;
+        if (!item.airing) return false;
+        const hasNextEp = Boolean(item.next_airing_episode?.aired_at);
+        const hasBroadcastDay = Boolean(item.broadcast?.day);
+        if (!hasNextEp && !hasBroadcastDay) return false;
+
+        if (hasNextEp) {
+          const airedAt = Date.parse(item.next_airing_episode!.aired_at!);
+          if (Number.isNaN(airedAt) || airedAt < oldestAiringAt) return false;
+        }
 
         if (!targetDay) return true;
         const broadcastDay = (item.broadcast?.day || "").toLowerCase().replace(/s$/, "").trim();
         return broadcastDay === targetDay;
       })
       .map((item: JikanMedia) => {
-        const nextEpisode = item.next_airing_episode!;
-        const airedAt = Date.parse(nextEpisode.aired_at!);
-        const broadcastInfo = getJstBroadcastInfo(airedAt);
+        const nextEpisode = item.next_airing_episode;
+        let airedAtMs: number;
+        let hasExactTime = true;
+
+        if (nextEpisode?.aired_at) {
+          airedAtMs = Date.parse(nextEpisode.aired_at);
+        } else {
+          const ts = computeWeeklyJstTimestamp(item.broadcast?.day, item.broadcast?.time);
+          airedAtMs = ts ? ts * 1000 : now;
+          hasExactTime = Boolean(item.broadcast?.time);
+        }
+
+        const broadcastInfo = getJstBroadcastInfo(airedAtMs);
 
         return {
-          id: `jikan-${item.mal_id}-${nextEpisode.episode || "next"}`,
+          id: `jikan-${item.mal_id}-${nextEpisode?.episode || "weekly"}`,
           animeId: `mal-${item.mal_id}`,
+          malId: item.mal_id,
           animeTitle: item.title_english || item.title || item.title_japanese || "Unknown Title",
-          animeImage: nextEpisode.images?.webp?.large_image_url || nextEpisode.images?.jpg?.large_image_url || item.images?.webp?.large_image_url || item.images?.jpg?.large_image_url || "/placeholder-cover.svg",
+          animeImage: nextEpisode?.images?.webp?.large_image_url || nextEpisode?.images?.jpg?.large_image_url || item.images?.webp?.large_image_url || item.images?.jpg?.large_image_url || "/placeholder-cover.svg",
           format: item.type,
-          episodeNumber: typeof nextEpisode.episode === "number" && nextEpisode.episode > 0 ? nextEpisode.episode : null,
+          episodeNumber: typeof nextEpisode?.episode === "number" && nextEpisode.episode > 0 ? nextEpisode.episode : null,
           airingAt: broadcastInfo.dayName,
           airingDate: broadcastInfo.dateString,
           timeString: broadcastInfo.timeString,
-          hasExactTime: true,
-          airingAtTimestamp: Math.floor(airedAt / 1000),
-          timeUntilAiring: Math.floor((airedAt - now) / 1000),
-          status: airedAt <= now ? "aired" as const : (airedAt <= now + 24 * 60 * 60 * 1000 ? "airing_today" as const : "upcoming" as const),
+          hasExactTime,
+          airingAtTimestamp: Math.floor(airedAtMs / 1000),
+          timeUntilAiring: Math.floor((airedAtMs - now) / 1000),
+          status: airedAtMs <= now ? "aired" as const : (airedAtMs <= now + 24 * 60 * 60 * 1000 ? "airing_today" as const : "upcoming" as const),
           genres: item.genres?.map((genre) => genre.name) || [],
           score: item.score ? Math.round(item.score * 10) : undefined,
           studio: item.studios?.[0]?.name,

@@ -3,6 +3,8 @@
   flex-direction: column;
   gap: 22px;
   width: 100%;
+  min-width: 0;
+  overflow-x: clip;
 }
 
 .metaHeader {
@@ -83,15 +85,16 @@
 /* Day Selector Tabs */
 .dayTabsWrapper {
   width: 100%;
-  overflow-x: auto;
+  overflow-x: visible;
   padding-bottom: 4px;
 }
 
 .dayTabs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  min-width: max-content;
+  width: 100%;
 }
 
 .dayTab {
@@ -135,7 +138,7 @@
 /* Schedule Card Grid */
 .scheduleGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 16px;
 }
 
